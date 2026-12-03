@@ -55,8 +55,8 @@ export type SelectedCell = {
 //export const grupoA = ["Valeska", "Jaime", "Valeria", "Karen"];
 //export const grupoB = ["Paolo", "Karina", "Romina"];
 
-export const grupoA = ["Valeska", "Valeria", "Romina"];
-export const grupoB = ["Karen", "Jaime", "Karina", "Camila", "Omayra"];
+export const grupoA = ["Valeska", "Valeria", "Karen", "Romina"];
+export const grupoB = ["Jaime", "Domenica", "Karina", "Camila", "Omayra"];
 
 export const hoyISO = () => new Date().toISOString().split("T")[0];
 
