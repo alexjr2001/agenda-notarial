@@ -96,10 +96,16 @@ export default function Agenda() {
                 .select("*")
                 .order("orden", { ascending: true });
 
-            if (!error) {
-                setEmpleados(data);
-                setEmpleadosInAgenda(data);
+            if (error) {
+                console.error("Error al cargar empleados:", error);
+                return;
             }
+
+            const empleadosVisibles = data.filter(
+                (empleado) => empleado.visible !== false
+            );
+            setEmpleados(empleadosVisibles);
+            setEmpleadosInAgenda(empleadosVisibles);
         };
 
         fetchEmpleados();

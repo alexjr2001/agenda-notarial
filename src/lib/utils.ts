@@ -19,6 +19,7 @@ export type Empleado = {
   id: number;
   nombre: string;
   color: string;
+  visible: boolean;
 };
 
 export type Cita = {
