@@ -31,4 +31,36 @@ export const colorMap: Record<string, { bg: string; border: string }> = {
         bg: "bg-lime-100 hover:bg-lime-200",
         border: "border-lime-200",
     },
+    red: {
+        bg: "bg-red-100 hover:bg-red-200",
+        border: "border-red-200",
+    },
+    orange: {
+        bg: "bg-orange-100 hover:bg-orange-200",
+        border: "border-orange-200",
+    },
+    yellow: {
+        bg: "bg-yellow-100 hover:bg-yellow-200",
+        border: "border-yellow-200",
+    },
+    green: {
+        bg: "bg-green-100 hover:bg-green-200",
+        border: "border-green-200",
+    },
+    teal: {
+        bg: "bg-teal-100 hover:bg-teal-200",
+        border: "border-teal-200",
+    },
+    sky: {
+        bg: "bg-sky-100 hover:bg-sky-200",
+        border: "border-sky-200",
+    },
+    rose: {
+        bg: "bg-rose-100 hover:bg-rose-200",
+        border: "border-rose-200",
+    },
+    fuchsia: {
+        bg: "bg-fuchsia-100 hover:bg-fuchsia-200",
+        border: "border-fuchsia-200",
+    },
 };
