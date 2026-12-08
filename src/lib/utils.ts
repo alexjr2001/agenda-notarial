@@ -186,6 +186,14 @@ export const isTimeInCita = (time: string, cita: { hora_inicio: string; hora_fin
   return slot >= start && slot < end;
 };
 
+export const isTimeSlotInCita = (time: string, cita: { hora_inicio: string; hora_fin: string }) => {
+  const slotStart = toMinutes(time);
+  const slotEnd = slotStart + 30;
+  const start = toMinutes(cita.hora_inicio);
+  const end = toMinutes(cita.hora_fin);
+  return slotStart < end && slotEnd > start;
+};
+
 export const isTimeRangeOverlap = (
   inicioA: string,
   finA: string,

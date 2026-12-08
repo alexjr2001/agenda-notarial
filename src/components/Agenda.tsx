@@ -8,15 +8,15 @@ import DraggableCita from "@/components/DraggableCita";
 import AgendaCell from "@/components/AgendaCell";
 
 import {
+    Cita,
     Empleado,
     esAlmuerzo,
     generarHorarios,
     getFeriado,
-    getCitaSpan,
     getHoraFin,
     getWeekNumber,
     isLocked,
-    isTimeInCita,
+    isTimeSlotInCita,
 } from "@/lib/utils";
 
 import { DndContext, DragEndEvent, DragOverlay, PointerSensor, useSensor, useSensors } from "@dnd-kit/core";
@@ -130,6 +130,21 @@ export default function Agenda() {
     const esDiaFeriado = Boolean(nombreFeriado);
     const esSabado = diaSemana === 6;
     const horarios = generarHorarios(esSabado ? "12:30" : "18:00");
+    const citasPorEmpleado = new Map<number, (Cita | undefined)[]>();
+
+    empleados.forEach((emp) => {
+        citasPorEmpleado.set(
+            emp.id,
+            horarios.map((hora) =>
+                citas.find(
+                    (cita) =>
+                        cita.empleado_id === emp.id &&
+                        isTimeSlotInCita(hora, cita)
+                )
+            )
+        );
+    });
+
     const week = getWeekNumber(new Date(fecha));
     const [activeId, setActiveId] = useState<any>(null);
     const fechaTexto = format(
@@ -259,7 +274,7 @@ export default function Agenda() {
                                 </thead>
 
                                 <tbody>
-                                    {horarios.map((hora) => (
+                                    {horarios.map((hora, horaIndex) => (
                                         <tr key={hora}>
 
                                             {/* HORA */}
@@ -276,13 +291,21 @@ export default function Agenda() {
                                                 const blockedTitle = vacacion
                                                     ? vacacion.observacion || "Vacaciones/Permiso por recuperar"
                                                     : "";
-                                                const cita = citas.find(
-                                                    (c) =>
-                                                        c.empleado_id === emp.id &&
-                                                        isTimeInCita(hora, c)
+                                                const citasDelEmpleado = citasPorEmpleado.get(emp.id) ?? [];
+                                                const cita = citasDelEmpleado[horaIndex];
+                                                const isCitaInicio = Boolean(
+                                                    cita &&
+                                                    (horaIndex === 0 || citasDelEmpleado[horaIndex - 1]?.id !== cita.id)
                                                 );
-                                                const isCitaInicio = cita ? cita.hora_inicio.substring(0, 5) === hora : false;
-                                                const span = cita && isCitaInicio ? getCitaSpan(cita.hora_inicio, cita.hora_fin) : 1;
+                                                let span = 1;
+                                                if (cita && isCitaInicio) {
+                                                    while (
+                                                        horaIndex + span < citasDelEmpleado.length &&
+                                                        citasDelEmpleado[horaIndex + span]?.id === cita.id
+                                                    ) {
+                                                        span++;
+                                                    }
+                                                }
                                                 const override = lunchOverrides.find(
                                                     (l) => l.empleado_id === emp.id && l.fecha === fecha
                                                 ) ?? null;
